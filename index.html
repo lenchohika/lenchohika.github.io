@@ -1,1 +1,360 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="Lencho Hika — Computing Science student and aspiring UI/UX designer.">
+<title>Lencho Hika | Portfolio</title>
+
+<style>
+:root {
+  --bg: #080d1b;
+  --surface: #101a2e;
+  --blue: #3987ff;
+  --cyan: #55d6ff;
+  --text: #f3f6ff;
+  --muted: #9aa9c2;
+  --border: rgba(255,255,255,.09);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+}
+a { color:inherit; text-decoration:none; }
+.container { width:min(1100px,90%); margin:auto; }
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,13,27,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+nav {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo { font-size:21px; font-weight:800; }
+.logo span { color:var(--blue); }
+.nav-links { display:flex; gap:27px; list-style:none; }
+.nav-links a { color:var(--muted); font-size:14px; }
+.nav-links a:hover { color:var(--cyan); }
+.menu-btn {
+  display:none;
+  background:none;
+  border:1px solid var(--border);
+  color:white;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:20px;
+}
+
+.hero {
+  min-height:590px;
+  display:flex;
+  align-items:center;
+  padding:90px 0;
+  background:radial-gradient(ellipse at 85% 40%,rgba(57,135,255,.15),transparent 45%);
+}
+.eyebrow {
+  color:var(--cyan);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:12px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(43px,8vw,76px);
+  line-height:1.12;
+  margin:20px 0;
+  letter-spacing:-2px;
+}
+.hero h1 span { color:var(--blue); }
+.hero p { color:var(--muted); max-width:570px; font-size:17px; }
+.actions { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+.btn {
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:14px;
+  transition:.25s;
+}
+.primary { background:var(--blue); color:white; }
+.primary:hover { background:#2368d9; transform:translateY(-3px); }
+.secondary { border:1px solid var(--border); }
+.secondary:hover { border-color:var(--blue); }
+
+section { padding:90px 0; }
+.section-label {
+  color:var(--blue);
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-weight:bold;
+}
+.section-title { font-size:clamp(28px,5vw,40px); margin:10px 0 15px; }
+.section-intro { color:var(--muted); max-width:620px; margin-bottom:35px; }
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:45px;
+  align-items:center;
+}
+.about-text { color:var(--muted); }
+.about-text p + p { margin-top:16px; }
+.about-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px;
+}
+.about-card h3 { margin-bottom:15px; }
+.about-card p { color:var(--muted); font-size:14px; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:25px;
+  transition:.25s;
+}
+.card:hover { transform:translateY(-5px); border-color:var(--blue); }
+.card .number { color:var(--blue); font-size:13px; font-weight:bold; }
+.card h3 { margin:12px 0 8px; font-size:18px; }
+.card p { color:var(--muted); font-size:14px; }
+
+.project-card {
+  background:linear-gradient(135deg,#111e36,#0d1425);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:15px;
+}
+.project-tag {
+  display:inline-block;
+  color:var(--cyan);
+  background:rgba(57,135,255,.12);
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:12px;
+  margin-bottom:15px;
+}
+.project-card h3 { font-size:25px; margin-bottom:10px; }
+.project-card p { color:var(--muted); max-width:650px; }
+.project-note { margin-top:20px; color:var(--cyan); font-size:13px; }
+
+.tools { display:flex; flex-wrap:wrap; gap:12px; }
+.tool {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:8px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.contact-box {
+  background:linear-gradient(135deg,#10264a,#101a2e);
+  border:1px solid rgba(57,135,255,.25);
+  border-radius:18px;
+  padding:45px 30px;
+  text-align:center;
+}
+.contact-box p {
+  color:var(--muted);
+  margin:12px auto 25px;
+  max-width:550px;
+}
+footer {
+  padding:25px 0;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+}
+
+@media(max-width:750px) {
+  .menu-btn { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    width:100%;
+    padding:22px 5%;
+    background:#0c1425;
+    flex-direction:column;
+    gap:17px;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open { display:flex; }
+  .about-grid { grid-template-columns:1fr; }
+  .grid { grid-template-columns:1fr; }
+  .hero { min-height:520px; }
+  section { padding:65px 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { transition:none!important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">LENCHO<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="eyebrow">Computing Science Student</div>
+    <h1>Hello, I'm<br><span>Lencho Hika.</span></h1>
+    <p>
+      An aspiring UI/UX designer exploring the world of technology,
+      creativity, and digital experiences. I enjoy learning and
+      creating solutions that make a difference.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">Explore My Work →</a>
+      <a class="btn secondary" href="#contact">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">01 / About</div>
+        <h2 class="section-title">A little about me.</h2>
+        <div class="about-text">
+          <p>I am a Computing Science student interested in technology and digital product design.</p>
+          <p>I am currently developing my UI/UX design skills, learning how to understand users, organize ideas, and create simple, useful interfaces.</p>
+          <p>My goal is to keep learning, build meaningful projects, and grow into a skilled technology professional.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>My Direction</h3>
+        <p>🎓 Computing Science</p>
+        <p>🎨 UI/UX Design</p>
+        <p>💡 Creative Problem Solving</p>
+        <p>🌱 Continuous Learning</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">02 / Capabilities</div>
+    <h2 class="section-title">Skills I'm developing.</h2>
+    <p class="section-intro">These are areas I am learning and practicing as I grow.</p>
+    <div class="grid">
+      <div class="card"><span class="number">01</span><h3>UI Design</h3><p>Learning to create clear, attractive, and consistent interfaces.</p></div>
+      <div class="card"><span class="number">02</span><h3>UX Design</h3><p>Understanding user needs and improving digital experiences.</p></div>
+      <div class="card"><span class="number">03</span><h3>Wireframing</h3><p>Planning page structure and organizing content.</p></div>
+      <div class="card"><span class="number">04</span><h3>Prototyping</h3><p>Exploring how designs can work through interactive prototypes.</p></div>
+      <div class="card"><span class="number">05</span><h3>Web Fundamentals</h3><p>Building my understanding of HTML, CSS, and the web.</p></div>
+      <div class="card"><span class="number">06</span><h3>Problem Solving</h3><p>Exploring ideas and thinking about useful solutions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">03 / Tools</div>
+    <h2 class="section-title">Tools I'm exploring.</h2>
+    <div class="tools">
+      <span class="tool">Figma</span>
+      <span class="tool">HTML</span>
+      <span class="tool">CSS</span>
+      <span class="tool">GitHub</span>
+      <span class="tool">JavaScript</span>
+      <span class="tool">UI Design</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-label">04 / Selected Work</div>
+    <h2 class="section-title">Projects & ideas.</h2>
+    <p class="section-intro">Ideas and projects that reflect my interest in solving problems.</p>
+    <div class="project-card">
+      <span class="project-tag">Project Concept · Jimma</span>
+      <h3>RentRadar</h3>
+      <p>A rental discovery platform concept designed to help people find available rental properties more easily. The idea is focused on making the rental search experience simpler.</p>
+      <div class="project-note">Currently exploring the idea and its design.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="section-label">05 / Get In Touch</div>
+      <h2 class="section-title">Let's connect.</h2>
+      <p>I am open to learning opportunities, collaboration, and connecting with people who enjoy technology and design.</p>
+      <a class="btn primary" href="https://github.com/lenchohika" target="_blank" rel="noopener">Visit My GitHub →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Lencho Hika. Built with curiosity and creativity.
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+  </html>
+                                                        
